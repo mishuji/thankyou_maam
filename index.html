@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for Our Teacher</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background-color: #e9f5fb;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.5s;
+        }
+        h1 {
+            color: #d35400;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        .question {
+            margin: 20px 0;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            border-left: 5px solid #3498db;
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: background-color 0.3s, transform 0.2s;
+            margin: 10px;
+        }
+        button:hover {
+            background-color: #27ae60;
+            transform: scale(1.05);
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            background-color: #f1f8e9;
+            border-radius: 5px;
+            padding: 10px;
+        }
+        input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #3498db;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+        }
+        #results-page {
+            display: none;
+            margin-top: 30px;
+        }
+        .result-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 600px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid #e74c3c;
+        }
+        .score-display {
+            font-size: 24px;
+            font-weight: bold;
+            color: #2ecc71;
+            margin: 20px 0;
+        }
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            border-radius: 50%;
+            animation: fall 5s linear forwards;
+        }
+        @keyframes fall {
+            to {
+                transform: translateY(100vh);
+                opacity: 0;
+            }
+        }
+        .thank-you-video {
+            max-width: 800px;
+            margin: 30px auto;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        .thank-you-video iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+        }
+        @media (max-width: 600px) {
+            .thank-you-video iframe {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- First Page -->
+    <div id="first-page">
+        <h1>Are you ready, Ma'am?</h1>
+        <button onclick="goToSecondPage()">Yes, my tiny tots!</button>
+    </div>
+
+    <!-- Second Page -->
+    <div id="second-page" style="display: none;">
+        <h1>Welcome!</h1>
+        <audio id="bgMusic" loop>
+            <source src="memories.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+        <div id="questions">
+            <div class="question">
+                <h2 style="color: #2980b9;">Question 1: Do you like Rupal "ma'am"</h2>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option1" value="1">
+                    <label for="q1-option1">no</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option2" value="2">
+                    <label for="q1-option2">nahi</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option3" value="3">
+                    <label for="q1-option3">never</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q1" id="q1-option4" value="4">
+                    <label for="q1-option4">all of the above</label>
+                </div>
+                <input type="hidden" id="correct-answer-q1" value="4">
+            </div>
+
+            <div class="question">
+                <h2 style="color: #2980b9;">Question 2: Is AVB a manipulative aunty</h2>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option1" value="1">
+                    <label for="q2-option1">yes</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option2" value="2">
+                    <label for="q2-option2">haa</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option3" value="3">
+                    <label for="q2-option3">obviously</label>
+                </div>
+                <div class="option">
+                    <input type="radio" name="q2" id="q2-option4" value="4">
+                    <label for="q2-option4">[ye bhi koi puchne ki baat hai</label>
+                </div>
+                <input type="hidden" id="correct-answer-q2" value="4">
+            </div>
+        </div>
+        <button onclick="confirmSubmission()">Submit</button>
+        <div class="footer">Thank you for participating!</div>
+    </div>
+
+    <!-- Third Page (Results with Video) -->
+    <div id="results-page">
+        <h1>Your Results, Ma'am!</h1>
+        <div class="result-card">
+            <div class="score-display" id="score-display"></div>
+            <div id="feedback-message"></div>
+        </div>
+        
+        <!-- Embedded Google Drive Video -->
+        <div class="thank-you-video">
+            <h2>A Special Thank You Video</h2>
+            <iframe src="https://drive.google.com/file/d/1bmnE9U6Z3Rxnpdq5sfBYEtRdMtxjdRj7/preview" 
+                    allow="autoplay" 
+                    allowfullscreen>
+            </iframe>
+        </div>
+        
+        <button onclick="resetQuiz()">Take the Quiz Again</button>
+    </div>
+
+    <script>
+        function goToSecondPage() {
+            document.getElementById('first-page').style.display = 'none';
+            document.getElementById('second-page').style.display = 'block';
+            document.getElementById('bgMusic').play();
+        }
+
+        function confirmSubmission() {
+            const confirmation = confirm("Are you sure, Ma'am?");
+            if (confirmation) {
+                let feedback = "";
+                let correctCount = 0;
+                const totalQuestions = 2;
+
+                // Check answers for Question 1
+                const q1Answer = document.querySelector('input[name="q1"]:checked');
+                if (q1Answer && q1Answer.value === document.getElementById('correct-answer-q1').value) {
+                    correctCount++;
+                    feedback += "Question 1: Correct (Of course all of the above!)<br>";
+                } else {
+                    feedback += "Question 1: Incorrect (How could you say no?!)<br>";
+                }
+
+                // Check answers for Question 2
+                const q2Answer = document.querySelector('input[name="q2"]:checked');
+                if (q2Answer && q2Answer.value === document.getElementById('correct-answer-q2').value) {
+                    correctCount++;
+                    feedback += "Question 2: Correct (Obviously!)<br>";
+                } else {
+                    feedback += "Question 2: Incorrect (You know the truth!)<br>";
+                }
+
+                // Show results page
+                document.getElementById('second-page').style.display = 'none';
+                document.getElementById('results-page').style.display = 'block';
+                
+                // Display score
+                document.getElementById('score-display').innerHTML = 
+                    `You scored ${correctCount} out of ${totalQuestions}!`;
+                
+                // Display detailed feedback
+                document.getElementById('feedback-message').innerHTML = feedback;
+                
+                // Create celebration effect for perfect score
+                if (correctCount === totalQuestions) {
+                    createConfetti();
+                }
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#f00', '#0f0', '#00f', '#ff0', '#f0f', '#0ff'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.width = (Math.random() * 10 + 5) + 'px';
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                
+                // Remove confetti after animation
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        function resetQuiz() {
+            // Reset all radio buttons
+            const radioButtons = document.querySelectorAll('input[type="radio"]');
+            radioButtons.forEach(radio => {
+                radio.checked = false;
+            });
+            
+            // Go back to first page
+            document.getElementById('results-page').style.display = 'none';
+            document.getElementById('first-page').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
